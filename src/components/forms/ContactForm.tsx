@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
 
-const interests = ['Buying a home', 'Selling a property', 'Investment advisory', 'Valuation', 'Relocation'];
+const interests = ['خرید خانه', 'فروش ملک', 'مشاوره سرمایه‌گذاری', 'ارزش‌گذاری', 'جابه‌جایی'];
 
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -41,17 +41,19 @@ export function ContactForm() {
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-navy">
           <Check className="h-6 w-6 text-champagne" strokeWidth={2} aria-hidden="true" />
         </span>
-        <h2 className="mt-5 text-xl font-medium text-navy">Thank you{name ? `, ${name.split(' ')[0]}` : ''}</h2>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
-          Your message has reached our advisory team. We reply to every enquiry within one business
-          day — usually much sooner.
+        <h2 className="mt-5 text-xl font-medium text-navy">
+          سپاسگزاریم{name ? `، ${name.trim().split(' ')[0]}` : ''}
+        </h2>
+        <p className="mx-auto mt-3 max-w-sm text-sm leading-[1.9] text-muted">
+          پیام شما به تیم مشاوره رسید. به هر درخواست ظرف یک روز کاری پاسخ می‌دهیم — معمولاً بسیار
+          زودتر.
         </p>
         <button
           type="button"
           onClick={() => setSubmitted(false)}
           className="mt-7 inline-flex items-center justify-center rounded-lg border border-navy/20 px-6 py-3 text-sm font-medium text-navy transition-colors duration-300 hover:border-navy"
         >
-          Send another message
+          ارسال پیام دیگر
         </button>
       </div>
     );
@@ -62,7 +64,7 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className="field-label">
-            Full name
+            نام و نام خانوادگی
           </label>
           <input
             id="contact-name"
@@ -72,42 +74,44 @@ export function ContactForm() {
             value={name}
             onChange={(event) => setName(event.target.value)}
             className="field"
-            placeholder="Your name"
+            placeholder="نام شما"
           />
         </div>
         <div>
           <label htmlFor="contact-phone" className="field-label">
-            Phone
+            تلفن
           </label>
           <input
             id="contact-phone"
             name="phone"
             type="tel"
+            dir="ltr"
             autoComplete="tel"
-            className="field"
-            placeholder="(555) 000-0000"
+            className="field text-left placeholder:text-left"
+            placeholder="555 000 0000"
           />
         </div>
       </div>
       <div>
         <label htmlFor="contact-email" className="field-label">
-          Email
+          ایمیل
         </label>
         <input
           id="contact-email"
           name="email"
           type="email"
           required
+          dir="ltr"
           autoComplete="email"
-          className="field"
+          className="field text-left placeholder:text-left"
           placeholder="you@example.com"
         />
       </div>
       <div>
         <label htmlFor="contact-interest" className="field-label">
-          I am interested in
+          به چه چیزی علاقه‌مندم
         </label>
-        <select id="contact-interest" name="interest" className="field appearance-none pr-9" defaultValue={interests[0]}>
+        <select id="contact-interest" name="interest" className="field appearance-none pe-9" defaultValue={interests[0]}>
           {interests.map((interest) => (
             <option key={interest} value={interest}>
               {interest}
@@ -117,25 +121,25 @@ export function ContactForm() {
       </div>
       <div>
         <label htmlFor="contact-message" className="field-label">
-          How can we help?
+          چگونه می‌توانیم کمک کنیم؟
         </label>
         <textarea
           id="contact-message"
           name="message"
           rows={5}
           className="field resize-none"
-          placeholder="Tell us about the home or investment you have in mind."
+          placeholder="از خانه یا سرمایه‌گذاری‌ای که در ذهن دارید بگویید."
         />
       </div>
       <button
         type="submit"
         className="w-full rounded-lg bg-navy px-6 py-3.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-navy-800"
       >
-        Send Message
+        ارسال پیام
       </button>
-      <p className="text-[0.7rem] leading-relaxed text-muted">
-        By sending this message you agree to be contacted about your enquiry. We never share your
-        details with third parties.
+      <p className="text-[0.72rem] leading-[1.9] text-muted">
+        با ارسال این پیام، با تماس درباره درخواست‌تان موافقت می‌کنید. اطلاعات شما را هرگز با
+        اشخاص ثالث در میان نمی‌گذاریم.
       </p>
     </form>
   );

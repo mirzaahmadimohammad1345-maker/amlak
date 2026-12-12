@@ -4,6 +4,7 @@ import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
 import { PropertyCard } from '../components/property/PropertyCard';
 import { Reveal } from '../components/ui/Reveal';
+import { faNumber } from '../lib/format';
 import {
   filterProperties,
   hasActiveFilters,
@@ -58,16 +59,16 @@ export default function Properties() {
   return (
     <>
       <PageHeader
-        eyebrow="The Collection"
-        title="Properties"
-        description="Architectural homes and considered investments across Texas, California, Arizona, Florida and Nevada. Filter the collection, or ask an advisor to search privately on your behalf."
+        eyebrow="مجموعه"
+        title="املاک"
+        description="خانه‌های معماری و سرمایه‌گذاری‌های سنجیده در تگزاس، کالیفرنیا، آریزونا، فلوریدا و نوادا. مجموعه را فیلتر کنید یا از مشاور بخواهید به‌صورت خصوصی برای شما جست‌وجو کند."
       >
-        <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-3 text-[0.7rem] uppercase tracking-[0.16em] text-white/50">
-          <span>{results.length} residences</span>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 text-[0.78rem] text-white/55">
+          <span>{faNumber(results.length)} اقامتگاه</span>
           <span className="h-3 w-px bg-white/20" aria-hidden="true" />
-          <span>Private previews available</span>
+          <span>بازدیدهای خصوصی موجود است</span>
           <span className="h-3 w-px bg-white/20" aria-hidden="true" />
-          <span>Advisory by appointment</span>
+          <span>مشاوره با وقت قبلی</span>
         </div>
       </PageHeader>
 
@@ -76,10 +77,10 @@ export default function Properties() {
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="relative flex-1">
               <label htmlFor="property-search" className="sr-only">
-                Search properties
+                جست‌وجوی املاک
               </label>
               <Search
-                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
                 strokeWidth={1.6}
                 aria-hidden="true"
               />
@@ -88,21 +89,21 @@ export default function Properties() {
                 type="search"
                 value={filters.query}
                 onChange={(event) => update({ query: event.target.value })}
-                placeholder="Search by name, city or feature"
-                className="field pl-11"
+                placeholder="جست‌وجو بر اساس نام، شهر یا ویژگی"
+                className="field ps-11"
               />
             </div>
 
             <div className="flex items-center gap-3">
               <div className="relative">
                 <label htmlFor="property-sort" className="sr-only">
-                  Sort properties
+                  مرتب‌سازی املاک
                 </label>
                 <select
                   id="property-sort"
                   value={filters.sort}
                   onChange={(event) => update({ sort: event.target.value as SortKey })}
-                  className="field min-w-[11rem] appearance-none pr-9"
+                  className="field min-w-[11rem] appearance-none pe-9"
                 >
                   {sortOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -112,7 +113,7 @@ export default function Properties() {
                 </select>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[0.6rem] text-muted"
+                  className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-[0.6rem] text-muted"
                 >
                   ▾
                 </span>
@@ -130,7 +131,7 @@ export default function Properties() {
                 ) : (
                   <SlidersHorizontal className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
                 )}
-                Filters
+                فیلترها
               </button>
             </div>
           </div>
@@ -139,15 +140,15 @@ export default function Properties() {
             <div className="mt-4 grid gap-3 border-t border-navy/10 pt-4 sm:grid-cols-2 lg:grid-cols-5">
               <div>
                 <label htmlFor="filter-location" className="field-label">
-                  Location
+                  موقعیت
                 </label>
                 <select
                   id="filter-location"
                   value={filters.location}
                   onChange={(event) => update({ location: event.target.value })}
-                  className="field appearance-none pr-8"
+                  className="field appearance-none pe-8"
                 >
-                  <option value="all">All locations</option>
+                  <option value="all">همه موقعیت‌ها</option>
                   {locations.map((location) => (
                     <option key={location} value={location}>
                       {location}
@@ -157,15 +158,15 @@ export default function Properties() {
               </div>
               <div>
                 <label htmlFor="filter-type" className="field-label">
-                  Property type
+                  نوع ملک
                 </label>
                 <select
                   id="filter-type"
                   value={filters.type}
                   onChange={(event) => update({ type: event.target.value })}
-                  className="field appearance-none pr-8"
+                  className="field appearance-none pe-8"
                 >
-                  <option value="all">All types</option>
+                  <option value="all">همه انواع</option>
                   {propertyTypes.map((type) => (
                     <option key={type} value={type}>
                       {type}
@@ -175,13 +176,13 @@ export default function Properties() {
               </div>
               <div>
                 <label htmlFor="filter-price" className="field-label">
-                  Price range
+                  بازه قیمت
                 </label>
                 <select
                   id="filter-price"
                   value={filters.price}
                   onChange={(event) => update({ price: event.target.value })}
-                  className="field appearance-none pr-8"
+                  className="field appearance-none pe-8"
                 >
                   {priceBands.map((band) => (
                     <option key={band.value} value={band.value}>
@@ -192,36 +193,36 @@ export default function Properties() {
               </div>
               <div>
                 <label htmlFor="filter-beds" className="field-label">
-                  Bedrooms
+                  خواب
                 </label>
                 <select
                   id="filter-beds"
                   value={filters.beds}
                   onChange={(event) => update({ beds: event.target.value })}
-                  className="field appearance-none pr-8"
+                  className="field appearance-none pe-8"
                 >
-                  <option value="any">Any</option>
-                  <option value="3">3+</option>
-                  <option value="4">4+</option>
-                  <option value="5">5+</option>
-                  <option value="6">6+</option>
+                  <option value="any">هر تعداد</option>
+                  <option value="3">۳+</option>
+                  <option value="4">۴+</option>
+                  <option value="5">۵+</option>
+                  <option value="6">۶+</option>
                 </select>
               </div>
               <div>
                 <label htmlFor="filter-baths" className="field-label">
-                  Bathrooms
+                  حمام
                 </label>
                 <select
                   id="filter-baths"
                   value={filters.baths}
                   onChange={(event) => update({ baths: event.target.value })}
-                  className="field appearance-none pr-8"
+                  className="field appearance-none pe-8"
                 >
-                  <option value="any">Any</option>
-                  <option value="2">2+</option>
-                  <option value="3">3+</option>
-                  <option value="4">4+</option>
-                  <option value="5">5+</option>
+                  <option value="any">هر تعداد</option>
+                  <option value="2">۲+</option>
+                  <option value="3">۳+</option>
+                  <option value="4">۴+</option>
+                  <option value="5">۵+</option>
                 </select>
               </div>
             </div>
@@ -234,15 +235,15 @@ export default function Properties() {
                   onChange={(event) => update({ featuredOnly: event.target.checked })}
                   className="h-4 w-4 rounded border-navy/25 text-navy accent-navy"
                 />
-                Featured properties only
+                فقط املاک منتخب
               </label>
               {active && (
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-navy/60 underline decoration-navy/20 underline-offset-4 transition-colors duration-300 hover:text-navy"
+                  className="text-[0.78rem] font-semibold text-navy/60 underline decoration-navy/20 underline-offset-4 transition-colors duration-300 hover:text-navy"
                 >
-                  Clear all filters
+                  پاک کردن فیلترها
                 </button>
               )}
             </div>
@@ -250,17 +251,14 @@ export default function Properties() {
         </div>
       </div>
 
-      <section aria-label="Property results" className="bg-white py-10 md:py-14">
+      <section aria-label="نتایج املاک" className="bg-white py-10 md:py-14">
         <div className="container-shell">
           <div className="mb-8 flex items-baseline justify-between gap-4">
             <p className="text-sm text-muted" aria-live="polite">
-              <span className="font-semibold text-navy">{results.length}</span>{' '}
-              {results.length === 1 ? 'property' : 'properties'} available
+              <span className="font-semibold text-navy">{faNumber(results.length)}</span> ملک موجود است
             </p>
             {active && (
-              <p className="text-[0.7rem] uppercase tracking-[0.14em] text-champagne-dark">
-                Filtered selection
-              </p>
+              <p className="text-[0.78rem] text-champagne-dark">انتخاب فیلترشده</p>
             )}
           </div>
 
@@ -277,17 +275,17 @@ export default function Properties() {
               <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-navy/50">
                 <Search className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <h2 className="mt-5 text-lg font-medium text-navy">No properties match that search</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                Try widening the price range or removing a filter. Our advisors can also search
-                privately for you.
+              <h2 className="mt-5 text-lg font-medium text-navy">هیچ ملکی با این جست‌وجو پیدا نشد</h2>
+              <p className="mt-2 text-sm leading-[1.9] text-muted">
+                بازه قیمت را گسترده‌تر کنید یا یک فیلتر را بردارید. مشاوران ما می‌توانند به‌صورت
+                خصوصی برای شما جست‌وجو کنند.
               </p>
               <button
                 type="button"
                 onClick={clearAll}
                 className="mt-6 inline-flex items-center justify-center rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-navy-800"
               >
-                Reset filters
+                بازنشانی فیلترها
               </button>
             </div>
           )}

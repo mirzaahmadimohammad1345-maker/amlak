@@ -104,9 +104,7 @@ export function ScrollHero() {
           }`}
         >
           <div ref={cueRef} aria-hidden="true" className="flex flex-col items-center gap-3">
-            <span className="text-[0.55rem] font-medium uppercase tracking-[0.34em] text-white/45">
-              Scroll
-            </span>
+            <span className="text-[0.62rem] font-medium text-white/55">اسکرول</span>
             <span className="h-12 w-px animate-scroll-line bg-champagne/70" />
           </div>
         </div>
@@ -118,9 +116,7 @@ export function ScrollHero() {
             ready ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
         >
-          <span className="text-[0.55rem] font-medium uppercase tracking-[0.34em] text-white/50">
-            Preparing the view
-          </span>
+          <span className="text-[0.62rem] font-medium text-white/55">آماده‌سازی نما</span>
           <span className="relative block h-px w-24 overflow-hidden bg-white/20">
             <span className="absolute inset-y-0 left-0 w-1/3 animate-progress-sweep bg-champagne" />
           </span>

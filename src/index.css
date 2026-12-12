@@ -20,7 +20,7 @@
   h2,
   h3,
   h4 {
-    @apply font-semibold tracking-[-0.02em] text-navy;
+    @apply font-semibold text-navy;
     text-wrap: balance;
   }
 
@@ -44,24 +44,26 @@
     @apply mx-auto w-full max-w-shell px-6 md:px-10;
   }
 
+  /* Persian script is connected: no wide or negative letter-spacing, and
+     headlines need more leading than the Latin defaults. */
   .eyebrow {
-    @apply text-[0.68rem] font-semibold uppercase tracking-label text-champagne;
+    @apply text-[0.72rem] font-semibold text-champagne;
   }
 
   .display-xl {
-    @apply text-[2.15rem] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-[2.9rem] md:text-[3.6rem] lg:text-[4rem];
+    @apply text-[2.15rem] font-semibold leading-[1.28] sm:text-[2.9rem] md:text-[3.6rem] lg:text-[4rem];
   }
 
   .display-lg {
-    @apply text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[2.4rem] md:text-[2.9rem];
+    @apply text-[1.9rem] font-semibold leading-[1.35] sm:text-[2.4rem] md:text-[2.9rem];
   }
 
   .display-md {
-    @apply text-[1.5rem] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[1.75rem];
+    @apply text-[1.5rem] font-semibold leading-[1.45] md:text-[1.75rem];
   }
 
   .body-copy {
-    @apply text-[0.95rem] leading-[1.75] text-muted md:text-base;
+    @apply text-[0.95rem] leading-[1.9] text-muted md:text-base;
   }
 
   .btn-base {
@@ -103,12 +105,12 @@
   .link-underline::after {
     content: '';
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     bottom: -3px;
     height: 1px;
     width: 100%;
     transform: scaleX(0);
-    transform-origin: left;
+    transform-origin: right;
     background: currentColor;
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -123,7 +125,7 @@
   }
 
   .field-label {
-    @apply mb-2 block text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted;
+    @apply mb-2 block text-[0.72rem] font-semibold text-muted;
   }
 }
 

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Expand, X } from 'lucide-react';
+import { faNumber } from '../../lib/format';
 
 interface PropertyGalleryProps {
   images: string[];
@@ -28,8 +29,8 @@ export function PropertyGallery({ images, name, location }: PropertyGalleryProps
     document.body.style.overflow = 'hidden';
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close();
-      if (event.key === 'ArrowRight') step(1);
-      if (event.key === 'ArrowLeft') step(-1);
+      if (event.key === 'ArrowLeft') step(1);
+      if (event.key === 'ArrowRight') step(-1);
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -46,17 +47,17 @@ export function PropertyGallery({ images, name, location }: PropertyGalleryProps
         <button
           type="button"
           onClick={() => setLightboxIndex(0)}
-          aria-label={`Open image 1 of ${images.length} in full screen`}
+          aria-label={`نمایش تصویر ۱ از ${faNumber(images.length)} در تمام صفحه`}
           className="group relative aspect-[16/11] overflow-hidden rounded-xl bg-surface md:col-span-2"
         >
           <img
             src={images[0]}
-            alt={`${name}, ${location} — exterior`}
+            alt={`${name}، ${location} — نمای بیرونی`}
             className="h-full w-full object-cover transition-transform duration-[1200ms] ease-soft group-hover:scale-[1.03]"
           />
-          <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-navy/55 px-3 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+          <span className="absolute bottom-4 start-4 inline-flex items-center gap-2 rounded-full bg-navy/55 px-3 py-1.5 text-[0.7rem] font-medium text-white backdrop-blur-sm">
             <Expand className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
-            {images.length} photos
+            {faNumber(images.length)} تصویر
           </span>
         </button>
 
@@ -66,18 +67,18 @@ export function PropertyGallery({ images, name, location }: PropertyGalleryProps
               key={image}
               type="button"
               onClick={() => setLightboxIndex(index + 1)}
-              aria-label={`Open image ${index + 2} of ${images.length} in full screen`}
+              aria-label={`نمایش تصویر ${faNumber(index + 2)} از ${faNumber(images.length)} در تمام صفحه`}
               className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-surface md:aspect-auto md:h-full"
             >
               <img
                 src={image}
-                alt={`${name} — interior ${index + 1}`}
+                alt={`${name} — فضای داخلی ${faNumber(index + 1)}`}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-[1200ms] ease-soft group-hover:scale-[1.05]"
               />
               {index === thumbs.length - 1 && images.length > 3 && (
                 <span className="absolute inset-0 flex items-center justify-center bg-navy-950/45 text-sm font-medium text-white transition-colors duration-300 group-hover:bg-navy-950/30">
-                  +{images.length - 3} more
+                  +{faNumber(images.length - 3)} تصویر دیگر
                 </span>
               )}
             </button>
@@ -90,16 +91,16 @@ export function PropertyGallery({ images, name, location }: PropertyGalleryProps
           className="fixed inset-0 z-[80] flex flex-col bg-navy-950/95 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          aria-label={`${name} photo gallery`}
+          aria-label={`گالری تصاویر ${name}`}
         >
           <div className="flex items-center justify-between px-5 py-4 md:px-8">
-            <p className="text-xs uppercase tracking-[0.18em] text-white/60">
-              {lightboxIndex + 1} / {images.length} — {name}
+            <p className="text-xs text-white/60">
+              {faNumber(lightboxIndex + 1)} / {faNumber(images.length)} — {name}
             </p>
             <button
               type="button"
               onClick={close}
-              aria-label="Close gallery"
+              aria-label="بستن گالری"
               autoFocus
               className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors duration-300 hover:border-champagne hover:text-champagne"
             >
@@ -111,24 +112,24 @@ export function PropertyGallery({ images, name, location }: PropertyGalleryProps
             <button
               type="button"
               onClick={() => step(-1)}
-              aria-label="Previous image"
-              className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors duration-300 hover:bg-white hover:text-navy md:left-6"
+              aria-label="تصویر قبلی"
+              className="absolute start-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors duration-300 hover:bg-white hover:text-navy md:start-6"
             >
-              <ArrowLeft className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+              <ArrowRight className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
             </button>
             <img
               key={images[lightboxIndex]}
               src={images[lightboxIndex]}
-              alt={`${name} — image ${lightboxIndex + 1}`}
+              alt={`${name} — تصویر ${faNumber(lightboxIndex + 1)}`}
               className="max-h-[calc(100svh-10rem)] max-w-full animate-fade-in rounded-lg object-contain"
             />
             <button
               type="button"
               onClick={() => step(1)}
-              aria-label="Next image"
-              className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors duration-300 hover:bg-white hover:text-navy md:right-6"
+              aria-label="تصویر بعدی"
+              className="absolute end-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors duration-300 hover:bg-white hover:text-navy md:end-6"
             >
-              <ArrowRight className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
             </button>
           </div>
 
@@ -138,7 +139,7 @@ export function PropertyGallery({ images, name, location }: PropertyGalleryProps
                 key={image}
                 type="button"
                 onClick={() => setLightboxIndex(index)}
-                aria-label={`Show image ${index + 1}`}
+                aria-label={`نمایش تصویر ${faNumber(index + 1)}`}
                 aria-current={index === lightboxIndex}
                 className={`h-14 w-20 shrink-0 overflow-hidden rounded-md border-2 transition-all duration-300 ${
                   index === lightboxIndex

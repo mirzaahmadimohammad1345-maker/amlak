@@ -25,12 +25,12 @@ export default {
       },
       fontFamily: {
         sans: [
+          'Vazirmatn Variable',
+          'Vazirmatn',
           'Inter',
           'ui-sans-serif',
           'system-ui',
-          '-apple-system',
-          'Segoe UI',
-          'Helvetica Neue',
+          'Tahoma',
           'Arial',
           'sans-serif',
         ],

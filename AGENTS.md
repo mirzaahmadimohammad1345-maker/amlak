@@ -1,8 +1,11 @@
-# Horizon Properties — development notes
+# املاک افق (Horizon Properties) — development notes
 
-Premium real-estate marketing site: React 18 + TypeScript + Vite + Tailwind CSS, no backend.
+Premium Persian real-estate marketing site: React 18 + TypeScript + Vite + Tailwind CSS, no backend.
 Property content lives in `src/data/properties.ts` and `src/data/site.ts`; both are typed and can
 be swapped for a database/API without touching the components.
+
+The site is Persian and right-to-left: `<html lang="fa" dir="rtl">`. Keep every new string in
+Persian and every new layout right-to-left.
 
 ## Running it
 
@@ -56,3 +59,20 @@ docker compose -f docker-compose.base44.yml exec -T web npx tsc --noEmit
   `horizon:inquiries`, newsletter signups under `horizon:newsletter`.
 - Filtering/sorting logic lives in `src/lib/properties.ts` and is driven by URL search params on
   `/properties`.
+
+## Persian / RTL conventions
+
+- Typeface is Vazirmatn (`@fontsource-variable/vazirmatn`, imported in `src/main.tsx`) and is first
+  in the `fontFamily.sans` stack.
+- **Never add letter-spacing** (`tracking-*`) or `uppercase` to Persian text: the script is
+  connected and tracking breaks the joins. Headline leading is looser than the Latin defaults
+  (`src/index.css`).
+- Use logical utilities for direction: `ms/me`, `ps/pe`, `start/end`, `text-start/text-end`,
+  `border-s`, `md:first:border-s-0`. Keep physical `left-1/2 -translate-x-1/2` only for true
+  horizontal centring.
+- Forward-pointing icons are `ArrowLeft`/`ArrowUpLeft`/`ChevronLeft`; "back" is `ArrowRight`.
+- Numbers use Persian digits through `src/lib/format.ts` (`faNumber`, `toFaDigits`). Phone numbers
+  are rendered inside `<span dir="ltr">`; `tel:` links use the explicit `phoneHref` fields.
+- The carousel track is RTL, so `scrollLeft` runs from `0` to `-max`; its next/previous math in
+  `FeaturedCarousel.tsx` depends on that.
+- Property `slug`s and filter keys stay Latin (they are URLs); only display copy is Persian.

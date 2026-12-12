@@ -4,6 +4,7 @@ export interface Agent {
   role: string;
   image: string;
   phone: string;
+  phoneHref: string;
   email: string;
   bio: string;
 }
@@ -11,39 +12,43 @@ export interface Agent {
 export const agents: Agent[] = [
   {
     id: 'daniel-morgan',
-    name: 'Daniel Morgan',
-    role: 'Managing Director',
+    name: 'دانیل مورگان',
+    role: 'مدیرعامل',
     image: '/images/team-daniel.jpg',
-    phone: '(555) 246-7890',
+    phone: '۵۵۵ ۲۴۶ ۷۸۹۰',
+    phoneHref: 'tel:+15552467890',
     email: 'daniel@horizonproperties.com',
-    bio: 'Eighteen years representing architecturally significant homes across Texas and the West Coast.',
+    bio: 'هجده سال نمایندگی خانه‌های شاخص از نظر معماری در تگزاس و سواحل غرب.',
   },
   {
     id: 'olivia-carter',
-    name: 'Olivia Carter',
-    role: 'Luxury Property Advisor',
+    name: 'اولیویا کارتر',
+    role: 'مشاور املاک لوکس',
     image: '/images/team-olivia.jpg',
-    phone: '(555) 246-7891',
+    phone: '۵۵۵ ۲۴۶ ۷۸۹۱',
+    phoneHref: 'tel:+15552467891',
     email: 'olivia@horizonproperties.com',
-    bio: 'Specialises in waterfront and coastal residences, with a background in interior architecture.',
+    bio: 'متخصص اقامتگاه‌های ساحلی و کنار آب، با پیشینه‌ای در معماری داخلی.',
   },
   {
     id: 'james-wilson',
-    name: 'James Wilson',
-    role: 'Investment Consultant',
+    name: 'جیمز ویلسون',
+    role: 'مشاور سرمایه‌گذاری',
     image: '/images/team-james.jpg',
-    phone: '(555) 246-7892',
+    phone: '۵۵۵ ۲۴۶ ۷۸۹۲',
+    phoneHref: 'tel:+15552467892',
     email: 'james@horizonproperties.com',
-    bio: 'Advises private clients and family offices on income property and long-hold acquisitions.',
+    bio: 'مشاور مشتریان خصوصی و دفاتر خانوادگی در خرید ملک درآمدزا و سرمایه‌گذاری بلندمدت.',
   },
   {
     id: 'sophia-bennett',
-    name: 'Sophia Bennett',
-    role: 'Senior Property Specialist',
+    name: 'سوفیا بنت',
+    role: 'کارشناس ارشد املاک',
     image: '/images/team-sophia.jpg',
-    phone: '(555) 246-7893',
+    phone: '۵۵۵ ۲۴۶ ۷۸۹۳',
+    phoneHref: 'tel:+15552467893',
     email: 'sophia@horizonproperties.com',
-    bio: 'Leads private previews and relocation for buyers arriving from Europe and the Gulf.',
+    bio: 'مسئول بازدیدهای خصوصی و جابه‌جایی خریدارانی که از اروپا و خلیج فارس می‌آیند.',
   },
 ];
 
@@ -59,56 +64,56 @@ export interface Service {
 export const services: Service[] = [
   {
     id: 'luxury-home-sales',
-    index: '01',
-    title: 'Luxury Home Sales',
-    description: 'Curated representation for exceptional homes, from private preview to closing.',
+    index: '۰۱',
+    title: 'فروش خانه‌های لوکس',
+    description: 'نمایندگی سنجیده برای خانه‌های استثنایی، از بازدید خصوصی تا امضای قرارداد.',
     detail:
-      'We position each residence with architectural photography, considered copy and a private network of qualified buyers. Negotiation is handled quietly and in your interest.',
+      'هر اقامتگاه را با عکاسی معماری، متنی سنجیده و شبکه‌ای خصوصی از خریداران واجد شرایط معرفی می‌کنیم. مذاکره بی‌سروصدا و به نفع شما انجام می‌شود.',
     image: '/images/lakeside-modern-villa.jpg',
   },
   {
     id: 'property-investment',
-    index: '02',
-    title: 'Property Investment',
-    description: 'Data-led acquisition and portfolio strategy for income-producing real estate.',
+    index: '۰۲',
+    title: 'سرمایه‌گذاری ملکی',
+    description: 'خرید و استراتژی پرتفوی بر پایه داده، برای املاک درآمدزا.',
     detail:
-      'Yield modelling, comparable analysis and hold-period planning, so every acquisition is measured against a clear financial thesis rather than a market mood.',
+      'مدل‌سازی بازده، تحلیل املاک مشابه و برنامه‌ریزی دوره نگهداری، تا هر خرید با یک منطق مالی روشن سنجیده شود، نه با حال‌وهوای بازار.',
     image: '/images/downtown-penthouse.jpg',
   },
   {
     id: 'property-marketing',
-    index: '03',
-    title: 'Property Marketing',
-    description: 'Architectural photography, film and editorial campaigns that position your home.',
+    index: '۰۳',
+    title: 'بازاریابی ملک',
+    description: 'عکاسی معماری، فیلم و کمپین‌های تحریریه که خانه شما را در جایگاه درست می‌نشاند.',
     detail:
-      'A dedicated creative team shoots at blue hour, edits in-house and places your property in the titles your buyer actually reads.',
+      'تیمی خلاق در ساعت آبی عکاسی می‌کند، تدوین را درون‌مجموعه انجام می‌دهد و ملک شما را در نشریاتی قرار می‌دهد که خریدار واقعاً می‌خواند.',
     image: '/images/gallery-living-1.jpg',
   },
   {
     id: 'real-estate-advisory',
-    index: '04',
-    title: 'Real Estate Advisory',
-    description: 'Market intelligence and counsel for owners, developers and family offices.',
+    index: '۰۴',
+    title: 'مشاوره املاک',
+    description: 'هوش بازار و مشاوره برای مالکان، سازندگان و دفاتر خانوادگی.',
     detail:
-      'Independent advice on timing, pricing, structuring and disposition, informed by transactions we see before they reach the public market.',
+      'مشاوره مستقل درباره زمان، قیمت‌گذاری، ساختار و فروش، بر پایه معاملاتی که پیش از رسیدن به بازار عمومی می‌بینیم.',
     image: '/images/gallery-hall.jpg',
   },
   {
     id: 'property-valuation',
-    index: '05',
-    title: 'Property Valuation',
-    description: 'Precise appraisals grounded in comparable sales and current demand.',
+    index: '۰۵',
+    title: 'ارزش‌گذاری ملک',
+    description: 'ارزیابی دقیق بر پایه فروش‌های مشابه و تقاضای کنونی.',
     detail:
-      'A defensible valuation built from verified comparables, condition assessment and absorption data for your specific submarket.',
+      'ارزش‌گذاری قابل دفاع بر پایه املاک مشابه تأییدشده، ارزیابی وضعیت بنا و داده‌های جذب در زیربازار خاص شما.',
     image: '/images/gallery-kitchen-2.jpg',
   },
   {
     id: 'relocation-services',
-    index: '06',
-    title: 'Relocation Services',
-    description: 'Seamless moves for buyers arriving from another city or country.',
+    index: '۰۶',
+    title: 'خدمات جابه‌جایی',
+    description: 'جابه‌جایی بی‌دغدغه برای خریدارانی که از شهر یا کشور دیگری می‌آیند.',
     detail:
-      'Neighbourhood orientation, school and staffing introductions, and a single point of contact from first viewing to keys in hand.',
+      'آشنایی با محله، معرفی مدرسه و نیروی خدماتی، و یک نقطه تماس واحد از نخستین بازدید تا تحویل کلید.',
     image: '/images/interior-living.jpg',
   },
 ];
@@ -121,60 +126,60 @@ export interface Principle {
 
 export const principles: Principle[] = [
   {
-    index: '01',
-    title: 'Architectural Eye',
+    index: '۰۱',
+    title: 'نگاه معماری',
     description:
-      'We represent homes for their design, materiality and setting — not simply their address.',
+      'خانه‌ها را برای طراحی، جنس مصالح و موقعیتشان نمایندگی می‌کنیم — نه فقط برای نشانی‌شان.',
   },
   {
-    index: '02',
-    title: 'Discreet Representation',
+    index: '۰۲',
+    title: 'نمایندگی محرمانه',
     description:
-      'Private previews and considered negotiation for buyers and sellers who value discretion.',
+      'بازدیدهای خصوصی و مذاکره سنجیده برای خریداران و فروشندگانی که به محرمانگی اهمیت می‌دهند.',
   },
   {
-    index: '03',
-    title: 'Local Intelligence',
+    index: '۰۳',
+    title: 'شناخت محلی',
     description:
-      'Deep market knowledge across Austin, the coasts and the mountain markets we know street by street.',
+      'شناخت عمیق بازار در آستین، سواحل و بازارهای کوهستانی که کوچه‌به‌کوچه می‌شناسیم.',
   },
   {
-    index: '04',
-    title: 'End-to-End Care',
+    index: '۰۴',
+    title: 'همراهی کامل',
     description:
-      'From the first viewing to the final signature, one senior team stays with you throughout.',
+      'از نخستین بازدید تا آخرین امضا، یک تیم باتجربه در کنار شما می‌ماند.',
   },
 ];
 
 export const stats = [
-  { value: '18', label: 'Years of practice' },
-  { value: '$2.4B', label: 'Property sold' },
-  { value: '640', label: 'Homes placed' },
-  { value: '96%', label: 'Client referrals' },
+  { value: '۱۸', label: 'سال تجربه' },
+  { value: '۲٫۴ میلیارد', label: 'دلار ملک فروخته‌شده' },
+  { value: '۶۴۰', label: 'خانه معرفی‌شده' },
+  { value: '۹۶٪', label: 'معرفی مشتریان' },
 ];
 
 export const site = {
-  name: 'Horizon Properties',
-  tagline: 'Exceptional homes & investments',
-  phone: '(555) 246-7890',
+  name: 'املاک افق',
+  tagline: 'خانه‌ها و سرمایه‌گذاری‌های استثنایی',
+  phone: '۵۵۵ ۲۴۶ ۷۸۹۰',
   phoneHref: 'tel:+15552467890',
   email: 'hello@horizonproperties.com',
-  address: '1800 Westlake Avenue, Suite 400\nAustin, Texas 78701',
-  hours: 'Monday – Friday, 9am – 6pm CT',
+  address: 'خیابان وست‌لیک، پلاک ۱۸۰۰، واحد ۴۰۰\nآستین، تگزاس ۷۸۷۰۱',
+  hours: 'دوشنبه تا جمعه، ۹ تا ۱۸ (وقت مرکزی آمریکا)',
   description:
-    'Horizon Properties is an architectural real estate practice representing exceptional homes and considered investments in prime locations.',
+    'املاک افق، مجموعه‌ای معماری از خانه‌های استثنایی و سرمایه‌گذاری‌های سنجیده در بهترین موقعیت‌ها را نمایندگی می‌کند.',
   socials: [
-    { label: 'Instagram', href: 'https://instagram.com' },
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'Pinterest', href: 'https://pinterest.com' },
+    { label: 'اینستاگرام', href: 'https://instagram.com' },
+    { label: 'لینکدین', href: 'https://linkedin.com' },
+    { label: 'پینترست', href: 'https://pinterest.com' },
   ],
 };
 
 export const navLinks = [
-  { label: 'Home', to: '/' },
-  { label: 'Properties', to: '/properties' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Team', to: '/team' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'خانه', to: '/' },
+  { label: 'املاک', to: '/properties' },
+  { label: 'درباره ما', to: '/about' },
+  { label: 'خدمات', to: '/services' },
+  { label: 'تیم', to: '/team' },
+  { label: 'تماس', to: '/contact' },
 ];

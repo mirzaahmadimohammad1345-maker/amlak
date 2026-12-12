@@ -1,23 +1,23 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { buttonClass } from '../lib/ui';
 
 export default function NotFound() {
   return (
     <div className="container-shell flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
-      <p className="eyebrow">404</p>
-      <h1 className="display-lg mt-4">This page has moved on</h1>
-      <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-        The page you were looking for is no longer here. Return to the collection or speak with an
-        advisor about what you had in mind.
+      <p className="eyebrow">۴۰۴</p>
+      <h1 className="display-lg mt-4">این صفحه جای خود را ترک کرده است</h1>
+      <p className="mt-4 max-w-md text-sm leading-[1.9] text-muted">
+        صفحه‌ای که به دنبالش بودید دیگر اینجا نیست. به مجموعه بازگردید یا درباره آنچه در ذهن دارید با
+        یک مشاور گفت‌وگو کنید.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link to="/" className={buttonClass('primary')}>
-          Back to home
-          <ArrowRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+          بازگشت به خانه
+          <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
         </Link>
         <Link to="/properties" className={buttonClass('outlineDark')}>
-          Browse properties
+          مشاهده املاک
         </Link>
       </div>
     </div>

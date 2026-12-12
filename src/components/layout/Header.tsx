@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowUpLeft, Mail, Menu, Phone, X } from 'lucide-react';
 import { navLinks, site } from '../../data/site';
 import { Logo } from '../ui/Logo';
 
@@ -47,11 +47,11 @@ export function Header() {
         }`}
       >
         <div className="container-shell flex h-[68px] items-center justify-between gap-6 md:h-[76px]">
-          <Link to="/" aria-label="Horizon Properties — home" className="shrink-0">
+          <Link to="/" aria-label="املاک افق — خانه" className="shrink-0">
             <Logo tone="light" />
           </Link>
-  
-          <nav aria-label="Primary" className="hidden lg:block">
+
+          <nav aria-label="منوی اصلی" className="hidden lg:block">
             <ul className="flex items-center gap-8">
               {navLinks.map((link) => (
                 <li key={link.to}>
@@ -59,7 +59,7 @@ export function Header() {
                     to={link.to}
                     end={link.to === '/'}
                     className={({ isActive }) =>
-                      `group relative inline-block py-2 text-[0.78rem] font-medium tracking-[0.02em] transition-colors duration-300 ${
+                      `group relative inline-block py-2 text-[0.82rem] font-medium transition-colors duration-300 ${
                         isActive ? 'text-white' : 'text-white/75 hover:text-white'
                       }`
                     }
@@ -69,7 +69,7 @@ export function Header() {
                         {link.label}
                         <span
                           aria-hidden="true"
-                          className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-champagne transition-transform duration-400 ease-soft ${
+                          className={`absolute -bottom-0.5 start-0 h-px w-full origin-right bg-champagne transition-transform duration-400 ease-soft ${
                             isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                           }`}
                         />
@@ -80,21 +80,21 @@ export function Header() {
               ))}
             </ul>
           </nav>
-  
+
           <div className="flex items-center gap-3">
             <a
               href={site.phoneHref}
               className="hidden items-center gap-2 rounded-full border border-white/30 px-4 py-2 text-xs font-medium text-white transition-all duration-300 ease-soft hover:border-champagne hover:bg-white/5 md:inline-flex"
             >
               <Phone className="h-3.5 w-3.5 text-champagne" strokeWidth={1.8} aria-hidden="true" />
-              {site.phone}
+              <span dir="ltr">{site.phone}</span>
             </a>
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-controls="mobile-navigation"
-              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-label={open ? 'بستن منو' : 'باز کردن منو'}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors duration-300 hover:border-champagne hover:text-champagne lg:hidden"
             >
               {open ? (
@@ -114,7 +114,7 @@ export function Header() {
         }`}
         aria-hidden={!open}
       >
-        <nav aria-label="Mobile" className="flex-1">
+        <nav aria-label="منوی موبایل" className="flex-1">
           <ul className="space-y-1">
             {navLinks.map((link, index) => (
               <li key={link.to}>
@@ -130,7 +130,7 @@ export function Header() {
                   style={{ transitionDelay: `${open ? 80 + index * 45 : 0}ms` }}
                 >
                   {link.label}
-                  <ArrowUpRight className="h-4 w-4 opacity-40" strokeWidth={1.5} aria-hidden="true" />
+                  <ArrowUpLeft className="h-4 w-4 opacity-40" strokeWidth={1.5} aria-hidden="true" />
                 </NavLink>
               </li>
             ))}
@@ -145,7 +145,7 @@ export function Header() {
         >
           <a href={site.phoneHref} className="flex items-center gap-3 hover:text-white">
             <Phone className="h-4 w-4 text-champagne" strokeWidth={1.6} aria-hidden="true" />
-            {site.phone}
+            <span dir="ltr">{site.phone}</span>
           </a>
           <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-white">
             <Mail className="h-4 w-4 text-champagne" strokeWidth={1.6} aria-hidden="true" />

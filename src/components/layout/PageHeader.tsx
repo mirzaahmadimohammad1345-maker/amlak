@@ -12,7 +12,7 @@ export function PageHeader({ eyebrow, title, description, children }: PageHeader
     <section className="relative overflow-hidden bg-navy pb-14 pt-14 md:pb-20 md:pt-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_85%_-10%,rgba(197,160,89,0.16),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_15%_-10%,rgba(197,160,89,0.16),transparent_55%)]"
       />
       <div className="container-shell relative">
         <p className="eyebrow">{eyebrow}</p>

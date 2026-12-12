@@ -1,54 +1,55 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../ui/Reveal';
+import { toFaDigits } from '../../lib/format';
 import { buttonClass } from '../../lib/ui';
 
 const frames = [
   {
     main: '/images/about-main.jpg',
     side: '/images/about-detail.jpg',
-    mainAlt: 'A modern two-storey residence with glass balconies and landscaped gardens',
-    sideAlt: 'Detail of the residence — glazing, stone and planting',
+    mainAlt: 'اقامتگاهی مدرن و دوطبقه با بالکن‌های شیشه‌ای و باغ‌های طراحی‌شده',
+    sideAlt: 'جزئیاتی از اقامتگاه — شیشه، سنگ و گیاه',
   },
   {
     main: '/images/interior-living.jpg',
     side: '/images/gallery-living-1.jpg',
-    mainAlt: 'A bright living room opening onto a terrace',
-    sideAlt: 'Living room detail with warm oak and stone',
+    mainAlt: 'نشیمنی روشن که به تراس باز می‌شود',
+    sideAlt: 'جزئیات نشیمن با بلوط گرم و سنگ',
   },
   {
     main: '/images/gallery-living-3.jpg',
     side: '/images/gallery-hall.jpg',
-    mainAlt: 'An open living space with full-height glazing at dusk',
-    sideAlt: 'A sculptural hall with stone floors',
+    mainAlt: 'فضای نشیمن باز با شیشه از کف تا سقف در غروب',
+    sideAlt: 'سرسرایی مجسمه‌وار با کف سنگی',
   },
 ];
 
 export function AboutSection() {
   const [frame, setFrame] = useState(0);
   const active = frames[frame];
+  const counter = (value: number) => toFaDigits(String(value).padStart(2, '0'));
 
   return (
     <section aria-labelledby="about-heading" className="bg-white py-20 md:py-28">
       <div className="container-shell grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
-          <p className="eyebrow">About Us</p>
+          <p className="eyebrow">درباره ما</p>
           <h2 id="about-heading" className="display-lg mt-4">
-            Who We Are
+            ما چه کسی هستیم
           </h2>
           <p className="body-copy mt-6 max-w-md">
-            At Horizon Properties, we connect people with extraordinary homes and smart
-            investments. Integrity, transparency, and client satisfaction are at the heart of
-            everything we do.
+            در املاک افق، افراد را با خانه‌های استثنایی و سرمایه‌گذاری‌های هوشمند پیوند می‌دهیم.
+            صداقت، شفافیت و رضایت مشتری در قلب همه کارهای ماست.
           </p>
           <p className="body-copy mt-4 max-w-md">
-            Our advisors work with a small number of clients at a time, so every search, valuation
-            and negotiation receives the attention it deserves.
+            مشاوران ما هم‌زمان با شمار محدودی مشتری کار می‌کنند تا هر جست‌وجو، ارزش‌گذاری و مذاکره
+            توجهی را که شایسته آن است دریافت کند.
           </p>
           <Link to="/about" className={buttonClass('primary', 'mt-8')}>
-            Learn More
-            <ArrowRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+            بیشتر بدانید
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
           </Link>
         </Reveal>
 
@@ -80,12 +81,12 @@ export function AboutSection() {
             <button
               type="button"
               onClick={() => setFrame((value) => (value + 1) % frames.length)}
-              aria-label="Show the next image"
-              className="group/arrow absolute left-1/2 top-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-navy shadow-menu transition-all duration-500 ease-soft hover:scale-105 hover:bg-navy hover:text-white md:h-14 md:w-14"
-              style={{ left: 'calc(74% - 0.5rem)' }}
+              aria-label="نمایش تصویر بعدی"
+              className="group/arrow absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-navy shadow-menu transition-all duration-500 ease-soft hover:scale-105 hover:bg-navy hover:text-white md:h-14 md:w-14"
+              style={{ right: 'calc(74% - 0.5rem)' }}
             >
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-500 ease-soft group-hover/arrow:translate-x-0.5"
+              <ArrowLeft
+                className="h-4 w-4 transition-transform duration-500 ease-soft group-hover/arrow:-translate-x-0.5"
                 strokeWidth={1.7}
                 aria-hidden="true"
               />
@@ -93,16 +94,15 @@ export function AboutSection() {
           </div>
 
           <div className="mt-6 flex items-center justify-between">
-            <p className="text-[0.7rem] uppercase tracking-[0.18em] text-muted">
-              {String(frame + 1).padStart(2, '0')} / {String(frames.length).padStart(2, '0')} — Studio
-              work
+            <p className="text-[0.75rem] text-muted">
+              {counter(frame + 1)} / {counter(frames.length)} — کار استودیو
             </p>
             <Link
               to="/about"
-              className="link-underline text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-navy/70 hover:text-navy"
+              className="link-underline text-[0.75rem] font-semibold text-navy/70 hover:text-navy"
             >
-              Our approach
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+              رویکرد ما
+              <ArrowUpLeft className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
             </Link>
           </div>
         </Reveal>

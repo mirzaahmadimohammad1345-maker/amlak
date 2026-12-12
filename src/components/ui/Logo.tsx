@@ -6,7 +6,7 @@ interface LogoProps {
 export function Logo({ tone = 'light', className = '' }: LogoProps) {
   const textColor = tone === 'light' ? 'text-white' : 'text-navy';
   return (
-    <span className={`flex items-center gap-3 ${className}`}>
+    <span className={`flex items-center gap-2.5 ${className}`}>
       <svg
         viewBox="0 0 44 34"
         aria-hidden="true"
@@ -23,17 +23,13 @@ export function Logo({ tone = 'light', className = '' }: LogoProps) {
         <path d="M14 31v-6h5v6" strokeWidth="1.1" />
       </svg>
       <span className="flex flex-col leading-none">
+        <span className={`text-[1.05rem] font-bold ${textColor}`}>املاک افق</span>
         <span
-          className={`text-[0.95rem] font-semibold uppercase tracking-[0.24em] ${textColor}`}
-        >
-          Horizon
-        </span>
-        <span
-          className={`mt-1 text-[0.52rem] font-medium uppercase tracking-[0.42em] ${
+          className={`mt-1.5 text-[0.62rem] font-medium ${
             tone === 'light' ? 'text-white/60' : 'text-muted'
           }`}
         >
-          Properties
+          خانه‌های استثنایی
         </span>
       </span>
     </span>

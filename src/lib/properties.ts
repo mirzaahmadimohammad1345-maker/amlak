@@ -1,54 +1,54 @@
 import { properties, type Property, type PropertyType } from '../data/properties';
+import { faNumber } from './format';
 
 export const formatPrice = (value: number): string => {
   if (value >= 1_000_000) {
-    return `$${(value / 1_000_000).toFixed(2)} Million`;
+    return `${faNumber(value / 1_000_000, { maximumFractionDigits: 2 })} میلیون دلار`;
   }
-  return `$${value.toLocaleString('en-US')}`;
+  return `${faNumber(value)} دلار`;
 };
 
 export const formatPriceShort = (value: number): string => {
   if (value >= 1_000_000) {
-    const millions = Math.round((value / 1_000_000) * 100) / 100;
-    return `$${millions % 1 === 0 ? millions.toFixed(0) : millions.toFixed(2)}M`;
+    return `${faNumber(value / 1_000_000, { maximumFractionDigits: 2 })} میلیون`;
   }
-  return `$${Math.round(value / 1000)}K`;
+  return `${faNumber(Math.round(value / 1000))} هزار`;
 };
 
-export const formatArea = (value: number): string => `${value.toLocaleString('en-US')} sq ft`;
+export const formatArea = (value: number): string => `${faNumber(value)} فوت مربع`;
 
 export const fullLocation = (property: Property): string =>
-  `${property.city}, ${property.region}, ${property.country}`;
+  `${property.city}، ${property.region}، ${property.country}`;
 
 export const locations = Array.from(
-  new Set(properties.map((p) => `${p.city}, ${p.region}`)),
-).sort();
+  new Set(properties.map((p) => `${p.city}، ${p.region}`)),
+).sort((a, b) => a.localeCompare(b, 'fa'));
 
 export const propertyTypes: PropertyType[] = [
-  'Villa',
-  'Estate',
-  'Residence',
-  'Penthouse',
-  'Retreat',
-  'House',
+  'ویلا',
+  'عمارت',
+  'مسکونی',
+  'پنتهاوس',
+  'اقامتگاه',
+  'خانه',
 ];
 
 export const priceBands = [
-  { value: 'any', label: 'Any price', min: 0, max: Infinity },
-  { value: 'under-2', label: 'Under $2M', min: 0, max: 2_000_000 },
-  { value: '2-4', label: '$2M – $4M', min: 2_000_000, max: 4_000_000 },
-  { value: '4-6', label: '$4M – $6M', min: 4_000_000, max: 6_000_000 },
-  { value: '6-plus', label: '$6M +', min: 6_000_000, max: Infinity },
+  { value: 'any', label: 'هر قیمتی', min: 0, max: Infinity },
+  { value: 'under-2', label: 'کمتر از ۲ میلیون', min: 0, max: 2_000_000 },
+  { value: '2-4', label: '۲ تا ۴ میلیون', min: 2_000_000, max: 4_000_000 },
+  { value: '4-6', label: '۴ تا ۶ میلیون', min: 4_000_000, max: 6_000_000 },
+  { value: '6-plus', label: 'بیش از ۶ میلیون', min: 6_000_000, max: Infinity },
 ];
 
 export type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'area-desc' | 'newest';
 
 export const sortOptions: { value: SortKey; label: string }[] = [
-  { value: 'featured', label: 'Featured first' },
-  { value: 'price-asc', label: 'Price: low to high' },
-  { value: 'price-desc', label: 'Price: high to low' },
-  { value: 'area-desc', label: 'Largest first' },
-  { value: 'newest', label: 'Newest build' },
+  { value: 'featured', label: 'منتخب‌ها ابتدا' },
+  { value: 'price-asc', label: 'قیمت: کم به زیاد' },
+  { value: 'price-desc', label: 'قیمت: زیاد به کم' },
+  { value: 'area-desc', label: 'بزرگ‌ترین ابتدا' },
+  { value: 'newest', label: 'جدیدترین ساخت' },
 ];
 
 export interface PropertyFilters {
@@ -90,7 +90,7 @@ export function filterProperties(filters: PropertyFilters): Property[] {
 
   const result = properties.filter((property) => {
     if (filters.featuredOnly && !property.featured) return false;
-    if (filters.location !== 'all' && `${property.city}, ${property.region}` !== filters.location) {
+    if (filters.location !== 'all' && `${property.city}، ${property.region}` !== filters.location) {
       return false;
     }
     if (filters.type !== 'all' && property.type !== filters.type) return false;

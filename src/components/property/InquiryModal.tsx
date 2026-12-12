@@ -12,14 +12,14 @@ interface InquiryModalProps {
 
 const modeCopy: Record<InquiryMode, { title: string; intro: string; submit: string }> = {
   viewing: {
-    title: 'Schedule a Viewing',
-    intro: 'Private viewings are arranged within 24 hours, seven days a week.',
-    submit: 'Request Viewing',
+    title: 'تعیین زمان بازدید',
+    intro: 'بازدیدهای خصوصی ظرف ۲۴ ساعت و هفت روز هفته ترتیب داده می‌شود.',
+    submit: 'درخواست بازدید',
   },
   contact: {
-    title: 'Contact an Advisor',
-    intro: 'Tell us what you are looking for and an advisor will respond the same day.',
-    submit: 'Send Enquiry',
+    title: 'تماس با مشاور',
+    intro: 'بگویید دنبال چه هستید تا مشاور همان روز پاسخ دهد.',
+    submit: 'ارسال درخواست',
   },
 };
 
@@ -89,7 +89,7 @@ export function InquiryModal({ open, mode, propertyName, onClose }: InquiryModal
       <div className="animate-fade-up max-h-[92svh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white p-6 shadow-lift sm:rounded-2xl sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="eyebrow">{propertyName ? 'Horizon Properties' : 'Enquiry'}</p>
+            <p className="eyebrow">{propertyName ? 'املاک افق' : 'درخواست'}</p>
             <h2 id="inquiry-title" className="display-md mt-3">
               {copy.title}
             </h2>
@@ -97,7 +97,7 @@ export function InquiryModal({ open, mode, propertyName, onClose }: InquiryModal
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label="بستن"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-navy/10 text-navy/60 transition-colors duration-300 hover:border-navy/30 hover:text-navy"
           >
             <X className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
@@ -105,7 +105,7 @@ export function InquiryModal({ open, mode, propertyName, onClose }: InquiryModal
         </div>
 
         {propertyName && (
-          <p className="mt-4 border-l-2 border-champagne pl-3 text-sm font-medium text-navy">
+          <p className="mt-4 border-s-2 border-champagne ps-3 text-sm font-medium text-navy">
             {propertyName}
           </p>
         )}
@@ -115,25 +115,24 @@ export function InquiryModal({ open, mode, propertyName, onClose }: InquiryModal
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-navy">
               <Check className="h-5 w-5 text-champagne" strokeWidth={2} aria-hidden="true" />
             </span>
-            <h3 className="mt-4 text-lg font-medium text-navy">Thank you</h3>
-            <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
-              Your request has been received. An advisor will contact you shortly to confirm the
-              details.
+            <h3 className="mt-4 text-lg font-medium text-navy">سپاسگزاریم</h3>
+            <p className="mx-auto mt-2 max-w-sm text-sm leading-[1.9] text-muted">
+              درخواست شما دریافت شد. مشاور به‌زودی برای تأیید جزئیات با شما تماس می‌گیرد.
             </p>
             <button
               type="button"
               onClick={onClose}
               className="mt-6 inline-flex items-center justify-center rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-navy-800"
             >
-              Done
+              پایان
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <p className="text-sm leading-relaxed text-muted">{copy.intro}</p>
+            <p className="text-sm leading-[1.9] text-muted">{copy.intro}</p>
             <div>
               <label htmlFor="inquiry-name" className="field-label">
-                Full name
+                نام و نام خانوادگی
               </label>
               <input
                 ref={firstFieldRef}
@@ -142,56 +141,58 @@ export function InquiryModal({ open, mode, propertyName, onClose }: InquiryModal
                 required
                 autoComplete="name"
                 className="field"
-                placeholder="Your name"
+                placeholder="نام شما"
               />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="inquiry-email" className="field-label">
-                  Email
+                  ایمیل
                 </label>
                 <input
                   id="inquiry-email"
                   name="email"
                   type="email"
                   required
+                  dir="ltr"
                   autoComplete="email"
-                  className="field"
+                  className="field text-left placeholder:text-left"
                   placeholder="you@example.com"
                 />
               </div>
               <div>
                 <label htmlFor="inquiry-phone" className="field-label">
-                  Phone
+                  تلفن
                 </label>
                 <input
                   id="inquiry-phone"
                   name="phone"
                   type="tel"
+                  dir="ltr"
                   autoComplete="tel"
-                  className="field"
-                  placeholder="(555) 000-0000"
+                  className="field text-left placeholder:text-left"
+                  placeholder="555 000 0000"
                 />
               </div>
             </div>
             {mode === 'viewing' && (
               <div>
                 <label htmlFor="inquiry-date" className="field-label">
-                  Preferred date
+                  تاریخ پیشنهادی
                 </label>
                 <input id="inquiry-date" name="date" type="date" className="field" />
               </div>
             )}
             <div>
               <label htmlFor="inquiry-message" className="field-label">
-                Message
+                پیام
               </label>
               <textarea
                 id="inquiry-message"
                 name="message"
                 rows={3}
                 className="field resize-none"
-                placeholder="Anything we should know?"
+                placeholder="نکته‌ای هست که باید بدانیم؟"
               />
             </div>
             <button
@@ -200,9 +201,9 @@ export function InquiryModal({ open, mode, propertyName, onClose }: InquiryModal
             >
               {copy.submit}
             </button>
-            <p className="text-center text-[0.7rem] leading-relaxed text-muted">
-              By submitting you agree to be contacted about this enquiry. We never share your
-              details.
+            <p className="text-center text-[0.72rem] leading-[1.9] text-muted">
+              با ارسال این فرم، با تماس درباره درخواست‌تان موافقت می‌کنید. اطلاعات شما هرگز با
+              دیگران در میان گذاشته نمی‌شود.
             </p>
           </form>
         )}

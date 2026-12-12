@@ -26,8 +26,8 @@ export function FavoriteButton({
     <button
       type="button"
       aria-pressed={active}
-      aria-label={active ? `Remove ${propertyName} from favorites` : `Save ${propertyName} to favorites`}
-      title={active ? 'Saved' : 'Save property'}
+      aria-label={active ? `حذف ${propertyName} از علاقه‌مندی‌ها` : `افزودن ${propertyName} به علاقه‌مندی‌ها`}
+      title={active ? 'ذخیره شد' : 'ذخیره ملک'}
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
