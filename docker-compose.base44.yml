@@ -1,0 +1,27 @@
+services:
+  web:
+    image: node:22-alpine
+    working_dir: /workspace
+    command:
+      - sh
+      - -ec
+      - npm ci --no-audit --no-fund && exec npm run dev -- --host 0.0.0.0 --port 5173
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
+      - BASE44_PREVIEW_MODE
+    ports:
+      - "3000:5173"
+    volumes:
+      - ${BASE44_PROJECT_ROOT:-.}:/workspace
+      - node_modules:/workspace/node_modules
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 120s
+    restart: on-failure
+
+volumes:
+  node_modules:
