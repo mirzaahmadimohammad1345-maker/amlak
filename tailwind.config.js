@@ -68,12 +68,17 @@ export default {
           from: { opacity: '0' },
           to: { opacity: '1' },
         },
+        'progress-sweep': {
+          from: { transform: 'translateX(-100%)' },
+          to: { transform: 'translateX(400%)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
         'hero-zoom': 'hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both',
         'scroll-line': 'scroll-line 2.4s ease-in-out infinite',
         'fade-in': 'fade-in 0.4s ease-out both',
+        'progress-sweep': 'progress-sweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite',
       },
     },
   },

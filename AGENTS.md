@@ -22,6 +22,23 @@ docker compose -f docker-compose.base44.yml up -d --build
   `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` variable, passed bare into the service environment.
   `server.host` is `true` in `vite.config.ts` so the dev server binds 0.0.0.0.
 
+## Hero scroll video
+
+`src/components/home/hero/ScrollHero.tsx` pins a `100svh` stage inside a `320vh` track and maps
+scroll progress onto `video.currentTime` via `src/lib/useScrollScrub.ts` — the clip is never played,
+never looped and never advances on its own. `Hero.tsx` swaps in `StaticHero` for
+`prefers-reduced-motion` and when the clip fails to load.
+
+The files in `public/video` are re-encoded from the master with a keyframe every 4 frames, no audio
+track and `+faststart`. The supplied master had a **single keyframe for all 217 frames**, so every
+seek decoded from frame 0 and scrubbing stuttered. Re-encode any replacement the same way:
+
+```
+ffmpeg -i master.mp4 -an -vf "scale=1168:768" -c:v libx264 -pix_fmt yuv420p \
+  -g 4 -keyint_min 4 -sc_threshold 0 -crf 26 -maxrate 2900k -bufsize 5800k \
+  -preset slow -movflags +faststart public/video/hero-scrub.mp4
+```
+
 ## Checks
 
 ```
